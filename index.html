@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интерактивный тест на знание государственных праздников, нормативных актов и строения Профсоюза образования.">
+    <meta name="theme-color" content="#3498db">
+    <link rel="canonical" href="https://kapasswd.github.io/QuizPB/">
+    <title>Тест: Праздники и Нормативные акты</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --success: #27ae60;
+            --danger: #dc3545;
+            --text: #2c3e50;
+            --muted: #777;
+            --border: #bdc3c7;
+            --bg: #f4f7f6;
+            --purple: #9b59b6;
+            --orange: #f39c12;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .question-photo {
+            display: block;
+            max-width: 260px;
+            max-height: 300px;
+            width: auto; height: auto;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 0 auto 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        }
+        .question-title {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        button {
+            padding: 15px;
+            font-size: 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background-color: white;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            line-height: 1.3;
+            font-family: inherit;
+        }
+        button:hover:not(:disabled) { background-color: #ecf0f1; border-color: #95a5a6; }
+        button:disabled { cursor: not-allowed; }
+        button:focus-visible,
+        .card-slot:focus-visible,
+        .draggable:focus-visible,
+        .filter-btn:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; }
+        .incorrect { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        .progress-bar {
+            height: 6px; background: #ecf0f1; border-radius: 3px;
+            overflow: hidden; margin-bottom: 18px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            transition: width 0.3s ease;
+            width: 0;
+        }
+        .feedback {
+            min-height: 24px; text-align: center; font-size: 14px;
+            margin-top: 14px; font-weight: 600;
+        }
+        .feedback.ok { color: var(--success); }
+        .feedback.err { color: var(--danger); }
+        .result { text-align: center; display: none; }
+        .result h2 { color: var(--success); }
+        .result .percent { font-size: 32px; font-weight: bold; color: var(--primary); margin: 10px 0; }
+        .result .message { color: var(--muted); margin-bottom: 8px; }
+        .restart-btn, .save-btn {
+            margin-top: 20px; text-align: center;
+            background-color: var(--primary); color: white; border: none;
+            font-weight: bold; width: 100%; border-radius: 8px;
+            cursor: pointer; padding: 15px; font-size: 16px;
+        }
+        .restart-btn:hover, .save-btn:hover { background-color: var(--primary-dark); }
+        .save-btn { background-color: var(--success); margin-top: 10px; }
+        .save-btn:hover { background-color: #219150; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: transparent; color: var(--primary); border: none;
+            padding: 6px 0; font-size: 14px; cursor: pointer;
+            text-align: left; width: auto; margin-bottom: 12px; font-weight: 600;
+        }
+        .back-btn:hover:not(:disabled) {
+            background: transparent; border: none;
+            color: var(--primary-dark); text-decoration: underline;
+        }
+        .input-name {
+            padding: 12px; font-size: 16px; width: 100%; margin-top: 15px;
+            border: 2px solid var(--border); border-radius: 8px;
+            text-align: center; font-family: inherit;
+        }
+        .input-name:focus-visible { outline: none; border-color: var(--primary); }
+        .leaderboard-filters {
+            display: flex; gap: 8px; flex-wrap: wrap;
+            justify-content: center; margin: 15px 0 5px;
+        }
+        .filter-btn {
+            padding: 8px 14px; border: 2px solid var(--border);
+            border-radius: 20px; background: white; font-size: 13px;
+            font-weight: 600; color: var(--text); text-align: center; cursor: pointer;
+        }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .leaderboard-table {
+            width: 100%; border-collapse: collapse; margin-top: 15px; display: none;
+        }
+        .leaderboard-table th, .leaderboard-table td {
+            padding: 10px 8px; text-align: left;
+            border-bottom: 1px solid #ecf0f1; font-size: 14px;
+        }
+        .leaderboard-table th { background-color: #f8f9fa; color: var(--text); font-size: 13px; }
+        .leaderboard-table tbody tr:nth-child(1) td { font-weight: bold; color: #f39c12; }
+        .leaderboard-table tbody tr:nth-child(2) td { font-weight: bold; color: #95a5a6; }
+        .leaderboard-table tbody tr:nth-child(3) td { font-weight: bold; color: #d35400; }
+        .cat-badge {
+            display: inline-block; padding: 2px 8px; border-radius: 12px;
+            background: #eef6fd; color: var(--primary-dark);
+            font-size: 11px; font-weight: 600;
+        }
+        .category-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .category-btn {
+            padding: 18px; font-size: 17px; border: 2px solid var(--border);
+            border-radius: 8px; background-color: white; cursor: pointer;
+            text-align: center; display: flex; flex-direction: column; gap: 4px;
+            transition: all 0.2s; font-family: inherit; font-weight: bold; color: var(--text);
+        }
+        .category-btn:hover {
+            background-color: #ecf0f1; border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .category-desc { font-size: 13px; color: var(--muted); font-weight: normal; }
+        .top-nav { display: flex; justify-content: flex-end; margin-top: -10px; margin-bottom: 10px; }
+        .nav-btn {
+            background-color: transparent; color: var(--primary);
+            border: 2px solid transparent; padding: 8px 12px;
+            font-size: 14px; font-weight: bold; border-radius: 8px;
+            cursor: pointer; transition: all 0.2s; width: auto;
+        }
+        .nav-btn:hover { background-color: #ecf0f1; }
+
+        /* Пирамида с карточками */
+        .pyramid-container {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 12px; margin-bottom: 25px;
+        }
+        .organ-card {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: #fafafa;
+            display: flex; flex-direction: column; gap: 6px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+        .organ-card.complete {
+            border-style: solid;
+            border-color: #28a745;
+            background: #f0fdf4;
+        }
+        .organ-card .card-header {
+            font-weight: bold; color: var(--muted);
+            font-size: 12px; text-align: center;
+            margin-bottom: 2px; letter-spacing: 0.3px;
+        }
+        .organ-card.complete .card-header { color: #155724; }
+        .card-row {
+            display: flex; align-items: center; gap: 8px; font-size: 13px;
+        }
+        .card-row .row-label {
+            color: var(--muted); font-weight: bold;
+            min-width: 84px; font-size: 12px; flex-shrink: 0;
+        }
+        .card-slot {
+            flex: 1; min-height: 32px;
+            border: 2px dashed var(--border);
+            border-radius: 6px; background: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: #95a5a6; font-size: 12px;
+            padding: 4px 8px; cursor: pointer;
+            text-align: center; transition: all 0.2s;
+            line-height: 1.2;
+        }
+        .card-slot:hover:not(.correct):not(.fixed) {
+            border-color: var(--primary); background: #eef6fd;
+        }
+        .card-slot.correct {
+            border-style: solid; border-color: #28a745;
+            background: #d4edda; color: #155724; cursor: default;
+        }
+        .card-slot.fixed {
+            border-style: solid; border-color: #bdc3c7;
+            background: #f0f0f0; color: #777; cursor: default;
+        }
+        .card-slot.error-flash {
+            border-color: var(--danger); background: #f8d7da; color: #721c24;
+        }
+
+        #pyramid-container .organ-card:nth-child(1) { width: 82%; }
+        #pyramid-container .organ-card:nth-child(2) { width: 88%; }
+        #pyramid-container .organ-card:nth-child(3) { width: 92%; }
+        #pyramid-container .organ-card:nth-child(4) { width: 95%; }
+        #pyramid-container .organ-card:nth-child(5) { width: 98%; }
+        #pyramid-container .organ-card:nth-child(6) { width: 100%; }
+        #ppo-pyramid-container .organ-card:nth-child(1) { width: 88%; }
+        #ppo-pyramid-container .organ-card:nth-child(2) { width: 92%; }
+        #ppo-pyramid-container .organ-card:nth-child(3) { width: 95%; }
+        #ppo-pyramid-container .organ-card:nth-child(4) { width: 98%; }
+        #ppo-pyramid-container .organ-card:nth-child(5) { width: 100%; }
+
+        .pool-container {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            padding: 15px; background: var(--bg); border-radius: 8px;
+            min-height: 80px; border: 2px dashed #e0e0e0;
+        }
+        .draggable {
+            padding: 8px 14px;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text);
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.15s;
+            line-height: 1.25;
+            max-width: 100%;
+        }
+        .draggable.kind-name { border-color: var(--primary); }
+        .draggable.kind-type { border-color: var(--purple); }
+        .draggable.kind-meetings { border-color: var(--orange); }
+        .draggable.kind-name:hover { background-color: #eef6fd; transform: translateY(-1px); }
+        .draggable.kind-type:hover { background-color: #f7effb; transform: translateY(-1px); }
+        .draggable.kind-meetings:hover { background-color: #fef6e7; transform: translateY(-1px); }
+        .draggable.selected { transform: scale(1.05); color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .draggable.kind-name.selected { background-color: var(--primary); border-color: var(--primary-dark); }
+        .draggable.kind-type.selected { background-color: var(--purple); border-color: #7d3c98; }
+        .draggable.kind-meetings.selected { background-color: var(--orange); border-color: #d68910; }
+
+        .hint {
+            text-align: center; color: var(--muted);
+            margin-top: -15px; font-size: 14px; margin-bottom: 20px;
+        }
+
+        .organ-quiz-link {
+            display: block; margin: 18px auto 0; max-width: 420px;
+            padding: 12px 16px;
+            background: #f7effb; color: var(--purple);
+            border: 2px dashed var(--purple); border-radius: 8px;
+            font-weight: bold; font-size: 14px; text-align: center;
+            cursor: pointer; font-family: inherit;
+            transition: all 0.15s; width: 100%;
+        }
+        .organ-quiz-link:hover {
+            background: var(--purple); color: white;
+            border-style: solid; transform: translateY(-1px);
+        }
+
+        /* Раздел «Люди» */
+        .people-grid {
+            display: flex; flex-wrap: wrap; gap: 16px;
+            justify-content: center; margin-top: 10px;
+        }
+        .person-card {
+            background: white; border: 2px solid var(--border);
+            border-radius: 8px; padding: 14px; width: 260px;
+            text-align: center; display: flex; flex-direction: column;
+            transition: border-color 0.2s;
+        }
+        .person-card .person-photo {
+            width: 100%; height: 240px; object-fit: cover;
+            border-radius: 6px; background: #ecf0f1;
+        }
+        .person-photo-fallback {
+            width: 100%; height: 240px; border-radius: 6px;
+            background: #ecf0f1; display: flex; align-items: center;
+            justify-content: center; font-size: 40px;
+        }
+        .person-card select {
+            width: 100%; padding: 8px; margin: 10px 0 8px;
+            border: 2px solid var(--border); border-radius: 8px;
+            font-family: inherit; font-size: 13px; background: white;
+        }
+        .person-check {
+            width: 100%; background: var(--primary); color: white;
+            border: none; border-radius: 8px; padding: 10px;
+            font-weight: bold; cursor: pointer; font-family: inherit;
+        }
+        .person-check:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); }
+        .person-result {
+            min-height: 20px; font-size: 13px; font-weight: 600; margin-top: 8px;
+            line-height: 1.3;
+        }
+        .person-result.ok { color: var(--success); }
+        .person-result.err { color: var(--danger); }
+        .people-progress {
+            text-align: center; font-weight: bold; color: var(--text);
+            margin-top: 15px; min-height: 22px;
+        }
+
+
+        /* Раздел «Люди»: один человек на экран */
+        .person-stage {
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
+        }
+        .person-photo-big {
+            width: 100%; max-width: 320px; height: 340px;
+            object-fit: cover; border-radius: 10px; background: #ecf0f1;
+        }
+        .person-photo-fallback-big {
+            width: 100%; max-width: 320px; height: 340px;
+            border-radius: 10px; background: #ecf0f1;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 48px; color: var(--muted);
+        }
+        #person-options button { width: 100%; font-size: 14px; }
+
+        @media (max-width: 560px) {
+            body { padding: 12px; align-items: flex-start; }
+            .container { padding: 20px 16px; }
+            .question-title { font-size: 18px; }
+            .leaderboard-table th:nth-child(3),
+            .leaderboard-table td:nth-child(3) { display: none; }
+            #pyramid-container .organ-card,
+            #ppo-pyramid-container .organ-card { width: 100% !important; }
+        }
+    .photo-missing{font-size:18px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Старт -->
+    <div id="start-section">
+        <div class="top-nav">
+            <button class="nav-btn" id="open-leaderboard-btn">🏆 Таблица лидеров</button>
+        </div>
+        <h1 class="question-title" style="margin-top: 0;">🎓 Выберите категорию теста</h1>
+        <p class="hint">От этого зависит набор вопросов и сложность</p>
+        <div class="category-buttons">
+            <button class="category-btn" data-category="numbers">
+                <span>📄 Только документы</span>
+                <span class="category-desc"><span class="numbers-count">21</span> вопрос о нормативных актах</span>
+            </button>
+            <button class="category-btn" data-category="dates">
+                <span>📅 Только даты</span>
+                <span class="category-desc"><span class="dates-count">45</span> вопросов о праздниках</span>
+            </button>
+            <button class="category-btn" data-category="mixed">
+                <span>🏃 Марафон</span>
+                <span class="category-desc"><span class="mixed-count">103</span> вопросов из всех разделов</span>
+            </button>
+            <button class="category-btn" data-category="union" style="border-color: #27ae60;">
+                <span>🏛️ Строение Профсоюза</span>
+                <span class="category-desc">Пирамида + тест по органам Профсоюза</span>
+            </button>
+            <button class="category-btn" data-category="ppo" style="border-color: #f39c12;">
+                <span>🏢 Строение ППО</span>
+                <span class="category-desc">Пирамида + тест по органам ППО</span>
+            </button>
+            <button class="category-btn" data-category="people" style="border-color: #9b59b6;">
+                <span>👥 Люди</span>
+                <span class="category-desc">2 режима: по фото и ФИО + должности</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Тест -->
+    <div id="quiz-section" style="display: none;">
+        <button class="back-btn" data-back>← Назад к выбору категории</button>
+        <div class="header">
+            <span id="question-counter">Вопрос 1 из X</span>
+            <span id="score">Счет: 0</span>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="question-title" id="question-text">Загрузка...</div>
+        <div class="options" id="options-container"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- Результат -->
+    <div class="result" id="result-section">
+        <button class="back-btn" data-back>← Назад к выбору категории</button>
+        <h2>Тест завершён!</h2>
+        <p>Ваш результат: <strong><span id="final-score">0</span></strong> из <span id="total-questions">0</span></p>
+        <div class="percent" id="final-percent">0%</div>
+        <p class="message" id="final-message"></p>
+        <input type="text" id="player-name" class="input-name"
+               placeholder="Введите ваше имя" maxlength="20" autocomplete="off">
+        <button class="save-btn" id="save-score-btn">Сохранить в таблицу лидеров</button>
+        <button class="restart-btn refresh-btn">Пройти заново</button>
+    </div>
+
+    <!-- Таблица лидеров -->
+    <div id="leaderboard-section" style="display: none;">
+        <button class="back-btn" data-back>← Назад к выбору категории</button>
+        <h2 style="text-align: center; color: var(--text);">🏆 Таблица лидеров</h2>
+        <div class="leaderboard-filters" id="leaderboard-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="numbers">📄 Документы</button>
+            <button class="filter-btn" data-filter="dates">📅 Даты</button>
+            <button class="filter-btn" data-filter="mixed">🏃 Марафон</button>
+            <button class="filter-btn" data-filter="organs_union">🏛️ Органы Профсоюза</button>
+            <button class="filter-btn" data-filter="organs_ppo">🏢 Органы ППО</button>
+        </div>
+        <table class="leaderboard-table" id="leaderboard" style="display: table;">
+            <thead>
+                <tr>
+                    <th>Место</th>
+                    <th>Имя</th>
+                    <th>Категория</th>
+                    <th>Счет</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <tr><td colspan="4" style="text-align:center;">Загрузка данных...</td></tr>
+            </tbody>
+        </table>
+        <button class="restart-btn refresh-btn">Пройти тест ещё раз</button>
+    </div>
+
+    <!-- ПРОФСОЮЗ -->
+    <div id="union-section" style="display: none;">
+        <button class="back-btn" data-back>← Назад к выбору категории</button>
+        <h2 class="question-title">🏛️ Пирамида Профсоюза</h2>
+        <p class="hint">
+            В бланке ответов — <b>названия</b> (синие), <b>типы</b> (фиолетовые) и <b>частота заседаний</b> (оранжевые).<br>
+            Выберите карточку, затем нужную ячейку в пирамиде. Tab — переход, Enter/Space — выбор, Esc — сброс.
+        </p>
+        <div class="pyramid-container" id="pyramid-container"></div>
+        <div class="pool-container" id="pool-container"></div>
+
+        <button class="organ-quiz-link" id="union-organ-start-btn">
+            📝 Пройти тест по органам Профсоюза
+        </button>
+
+        <div id="union-result" style="display: none; text-align: center; margin-top: 25px;">
+            <h2 style="color: var(--success); font-size: 20px;">🎉 Отлично! Все органы, их типы и заседания — верно!</h2>
+            <button class="restart-btn" id="union-organ-quiz-btn" style="background-color: var(--purple);">
+                📝 Пройти тест по органам Профсоюза
+            </button>
+            <button class="restart-btn" data-back style="background-color: var(--primary);">Вернуться в главное меню</button>
+        </div>
+    </div>
+
+    <!-- ППО -->
+    <div id="ppo-section" style="display: none;">
+        <button class="back-btn" data-back>← Назад к выбору категории</button>
+        <h2 class="question-title">🏢 Пирамида ППО</h2>
+        <p class="hint">
+            В бланке ответов — <b>названия</b> (синие), <b>типы</b> (фиолетовые) и <b>частота заседаний</b> (оранжевые).<br>
+            Выберите карточку, затем нужную ячейку в пирамиде. Tab — переход, Enter/Space — выбор, Esc — сброс.
+        </p>
+        <div class="pyramid-container" id="ppo-pyramid-container"></div>
+        <div class="pool-container" id="ppo-pool-container"></div>
+
+        <button class="organ-quiz-link" id="ppo-organ-start-btn">
+            📝 Пройти тест по органам ППО
+        </button>
+
+        <div id="ppo-result" style="display: none; text-align: center; margin-top: 25px;">
+            <h2 style="color: var(--success); font-size: 20px;">🎉 Отлично! Все органы ППО, их типы и заседания — верно!</h2>
+            <button class="restart-btn" id="ppo-organ-quiz-btn" style="background-color: var(--purple);">
+                📝 Пройти тест по органам ППО
+            </button>
+            <button class="restart-btn" data-back style="background-color: var(--primary);">Вернуться в главное меню</button>
+        </div>
+    </div>
+
+    <!-- ЛЮДИ -->
+    <div id="people-section" style="display: none;">
+        <button class="back-btn" data-back>← Назад к выбору категории</button>
+        <div id="people-mode-select" style="display: none;">
+            <h2 class="question-title" style="margin-top: 0;">👥 Раздел «Люди»</h2>
+            <p class="hint" style="margin-bottom: 5px;">Выберите режим проверки</p>
+            <div class="category-buttons">
+                <button class="category-btn" id="people-mode-photo-btn">
+                    <span>📷 По фото</span>
+                    <span class="category-desc"><span class="people-count">18</span> человек: угадай ФИО и должность по фотографии</span>
+                </button>
+                <button class="category-btn" id="people-mode-match-btn" style="border-color: var(--purple);">
+                    <span>🔗 ФИО и должности</span>
+                    <span class="category-desc"><span class="people-count">18</span> человек: сопоставь ФИО и должность без фото</span>
+                </button>
+            </div>
+        </div>
+        <div class="header">
+            <span id="people-counter">Человек 1 из X</span>
+            <span id="people-score">Верно: 0</span>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="people-progress-fill"></div>
+        </div>
+        <div class="person-stage" id="person-stage">
+            <div class="question-title" id="person-question-text" style="display: none; margin-bottom: 0;"></div>
+            <img class="person-photo-big" id="person-photo" alt="Фото" onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=photo-missing style=padding:40px;text-align:center;color:#c0392b;>📷 фото не найдено в папке photos/</div>');">
+            <div class="person-photo-fallback-big" id="person-photo-fallback" style="display:none;">📷</div>
+            <div class="options" id="person-options"></div>
+            <div class="feedback" id="person-feedback" aria-live="polite"></div>
+        </div>
+        <div id="people-result" style="display:none; text-align:center;">
+            <h2 style="color: var(--success);">Тест по людям завершён!</h2>
+            <p>Верно отгадано: <strong><span id="people-final-correct">0</span></strong> из <span id="people-final-total">0</span></p>
+            <button class="restart-btn" id="people-retry-btn" style="background-color: var(--purple);">👥 Пройти ещё раз</button>
+            <button class="restart-btn" data-back style="background-color: var(--primary);">Вернуться в главное меню</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs }
+        from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB-FUlrx06QNujYr023E2chZJHHUdIfE",
+        authDomain: "test-83589.firebaseapp.com",
+        projectId: "test-83589",
+        storageBucket: "test-83589.firebasestorage.app",
+        messagingSenderId: "532107680253",
+        appId: "1:532107680253:web:4423a2152442e9252c6194",
+        measurementId: "G-8MVTJQ82PG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const CATEGORY_LABELS = {
+        numbers:      "📄 Документы",
+        dates:        "📅 Даты",
+        mixed:        "🏃 Марафон",
+        organs_union: "🏛️ Органы Профсоюза",
+        organs_ppo:   "🏢 Органы ППО"
+    };
+
+    window.__leaderboardCache = null;
+    window.__currentFilter = "all";
+
+    window.saveScore = async function () {
+        const nameInput = document.getElementById("player-name");
+        const name = nameInput.value.trim();
+        const score = parseInt(document.getElementById("final-score").innerText, 10);
+        const total = window.currentTotal || 103;
+        const category = window.currentCategory || "mixed";
+
+        if (!name) { alert("Пожалуйста, введите ваше имя!"); nameInput.focus(); return; }
+        if (name.length > 20) { alert("Имя слишком длинное (макс. 20 символов)."); return; }
+        if (isNaN(score) || score < 0 || score > total) { alert("Некорректный результат."); return; }
+
+        const btn = document.getElementById("save-score-btn");
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.innerText = "Сохранение...";
+
+        try {
+            await addDoc(collection(db, "leaderboard"), {
+                name, score, total, category,
+                timestamp: new Date()
+            });
+            window.__leaderboardCache = null;
+            document.getElementById("result-section").style.display = "none";
+            document.getElementById("leaderboard-section").style.display = "block";
+            await window.loadLeaderboard(window.__currentFilter);
+        } catch (e) {
+            console.error("Ошибка добавления документа: ", e);
+            alert("Ошибка сохранения. Проверьте настройки Firebase.");
+            btn.disabled = false;
+            btn.innerText = "Сохранить в таблицу лидеров";
+        }
+    };
+
+    document.getElementById('save-score-btn').addEventListener('click', window.saveScore);
+
+    window.loadLeaderboard = async function (filter = "all") {
+        window.__currentFilter = filter;
+
+        document.querySelectorAll("#leaderboard-filters .filter-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.filter === filter);
+        });
+
+        const tbody = document.getElementById("leaderboard-body");
+
+        if (!window.__leaderboardCache) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Загрузка...</td></tr>';
+            try {
+                const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(100));
+                const snap = await getDocs(q);
+                window.__leaderboardCache = snap.docs.map(d => d.data());
+            } catch (e) {
+                console.error("Ошибка загрузки: ", e);
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:red;">Ошибка загрузки данных</td></tr>';
+                return;
+            }
+        }
+
+        const list = window.__leaderboardCache
+            .filter(r => filter === "all" || r.category === filter)
+            .slice(0, 10);
+
+        tbody.textContent = "";
+
+        if (list.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 4; td.style.textAlign = "center";
+            td.textContent = "Пока нет результатов в этой категории. Будьте первым!";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+        }
+
+        list.forEach((data, i) => {
+            const total = data.total || 66;
+            const tr = document.createElement("tr");
+
+            const tdRank = document.createElement("td");
+            tdRank.textContent = i + 1;
+
+            const tdName = document.createElement("td");
+            tdName.textContent = data.name || "—";
+
+            const tdCat = document.createElement("td");
+            const badge = document.createElement("span");
+            badge.className = "cat-badge";
+            badge.textContent = CATEGORY_LABELS[data.category] || "—";
+            tdCat.appendChild(badge);
+
+            const tdScore = document.createElement("td");
+            tdScore.textContent = `${data.score} / ${total}`;
+
+            tr.append(tdRank, tdName, tdCat, tdScore);
+            tbody.appendChild(tr);
+        });
+    };
+
+    document.querySelectorAll("#leaderboard-filters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => window.loadLeaderboard(btn.dataset.filter));
+    });
+</script>
+
+<script>
+    /* ==================== ДАННЫЕ: ДОКУМЕНТЫ И ПРАЗДНИКИ ==================== */
+    const documents = [
+        { id: "1390", title: "О формировании стипендиального фонда" },
+        { id: "707", title: "Об установлении размера стипендии слушателям подготовительных отделений федеральных вузов" },
+        { id: "1190", title: "О Правилах определения размера платы за коммунальные услуги в общежитиях" },
+        { id: "42", title: "Об отнесении жилого помещения к специализированному жилищному фонду" },
+        { id: "1861", title: "О стипендии Правительства РФ для студентов, курсантов и слушателей" },
+        { id: "273", title: "ФЗ «Об образовании в Российской Федерации»" },
+        { id: "10", title: "ФЗ «О профессиональных союзах, их правах и гарантиях деятельности»" },
+        { id: "188", title: "Жилищный кодекс Российской Федерации" },
+        { id: "489", title: "ФЗ «О молодежной политике в Российской Федерации»" },
+        { id: "1663", title: "Об утверждении Порядка назначения государственной академической и социальной стипендии" },
+        { id: "245", title: "Об утверждении Порядка организации образовательной деятельности по программам ВО" },
+        { id: "822", title: "О порядке и случаях перехода лиц с платного обучения на бесплатное" },
+        { id: "636", title: "Об утверждении Порядка проведения государственной итоговой аттестации (ГИА)" },
+        { id: "303", title: "Об утверждении Порядка и оснований предоставления академического отпуска" },
+        { id: "602", title: "Об утверждении Порядка расследования и учета несчастных случаев с обучающимися" },
+        { id: "284", title: "Об утверждении Порядка применения к обучающимся мер дисциплинарного взыскания и снятия их с указанных обучающихся" },
+        { id: "607", title: "Об утверждении Порядка перевода обучающегося в другую образовательную организацию" },
+        { id: "670", title: "Об утверждении Порядка заполнения, учета и выдачи документов о высшем образовании" },
+        { id: "301", title: "Об утверждении типового порядка предоставления обучающимся жилых помещений в общежитиях" },
+        { id: "1010", title: "О максимальном размере платы за наем жилого помещения в общежитии" },
+        { id: "807", title: "О поддержке студенческих семей" }
+    ];
+
+    const holidaysData = [
+        { date: "3 декабря", name: "День неизвестного солдата" },
+        { date: "5 декабря", name: "Международный день добровольца и волонтера" },
+        { date: "9 декабря", name: "День героев Отечества России" },
+        { date: "12 декабря", name: "День Конституции России" },
+        { date: "21 января", name: "День аспиранта" },
+        { date: "25 января", name: "День студента (Татьянин день)" },
+        { date: "8 февраля", name: "День российской науки" },
+        { date: "17 февраля", name: "День российских студенческих отрядов" },
+        { date: "21 февраля", name: "Международный день родного языка" },
+        { date: "23 февраля", name: "День защитника Отечества" },
+        { date: "27 февраля", name: "Всемирный день НКО" },
+        { date: "8 марта", name: "Международный женский день" },
+        { date: "18 марта", name: "День воссоединения Крыма с Россией" },
+        { date: "23 марта", name: "Дата создания ФНПР России" },
+        { date: "25 марта", name: "День работника культуры России" },
+        { date: "7 апреля", name: "Всемирный день здоровья" },
+        { date: "12 апреля", name: "День космонавтики" },
+        { date: "20 апреля", name: "Национальный день донора в России" },
+        { date: "24 апреля", name: "Международный день солидарности молодежи" },
+        { date: "28 апреля", name: "Международный день охраны труда" },
+        { date: "1 мая", name: "Праздник Весны и Труда" },
+        { date: "7 мая", name: "Вступление в должность Президента РФ" },
+        { date: "9 мая", name: "День Победы" },
+        { date: "12 мая", name: "Международный день матери" },
+        { date: "15 мая", name: "Всемирный день семьи" },
+        { date: "21 мая", name: "Создание СКС Профсоюза" },
+        { date: "1 июня", name: "Международный день защиты детей" },
+        { date: "6 июня", name: "Пушкинский день (День русского языка)" },
+        { date: "8 июня", name: "День социального работника" },
+        { date: "12 июня", name: "День России" },
+        { date: "22 июня", name: "День памяти и скорби" },
+        { date: "Последняя суббота июня", name: "День молодежи" },
+        { date: "8 июля", name: "День семьи, любви и верности" },
+        { date: "12 августа", name: "Международный день молодежи" },
+        { date: "22 августа", name: "День государственного флага" },
+        { date: "1 сентября", name: "День знаний" },
+        { date: "3 сентября", name: "День солидарности в борьбе с терроризмом" },
+        { date: "27 сентября", name: "Создание Общероссийского Профсоюза образования" },
+        { date: "7 октября", name: "Всемирный день действий профсоюзов за достойный труд" },
+        { date: "4 ноября", name: "День народного единства" },
+        { date: "10 ноября", name: "Всемирный день молодежи и Всемирный день науки" },
+        { date: "17 ноября", name: "Международный день студента" },
+        { date: "19 ноября", name: "День преподавателя высшей школы" },
+        { date: "30 ноября", name: "День Герба РФ" },
+        { date: "Последнее воскресенье ноября", name: "День матери" }
+    ];
+
+    /* ==================== ДЕТАЛИ ОРГАНОВ ==================== */
+    const unionOrgans = [
+        { name: "Съезд Профсоюза",
+          type: "Высший орган",
+          meetings: "Не реже 1 раза в 5 лет" },
+        { name: "Центральный Совет",
+          type: "Выборный коллегиальный руководящий орган",
+          meetings: "Не реже 2 раз в год" },
+        { name: "Исполком",
+          type: "Выборный коллегиальный исполнительный орган",
+          meetings: "Не реже 1 раза в 3 месяца" },
+        { name: "Председатель",
+          type: "Выборный единоличный исполнительный орган",
+          meetings: "—" },
+        { name: "Президент",
+          type: "Выборное должностное лицо",
+          meetings: "—" },
+        { name: "КРК",
+          type: "Выборный контрольно-ревизионный орган",
+          meetings: "Не реже 1 раза в год" }
+    ];
+
+    const ppoOrgans = [
+        { name: "Собрание(Конференция)",
+          type: "Высший орган",
+          meetings: "Не реже 1 раза в год (собрание) / в 5 лет (конференция)" },
+        { name: "Проф комитет",
+          type: "Выборный коллегиальный руководящий орган",
+          meetings: "Не реже 1 раза в 3 месяца" },
+        { name: "Президиум",
+          type: "Выборный коллегиальный исполнительный орган",
+          meetings: "Не реже 1 раза в 2 месяца" },
+        { name: "Председатель",
+          type: "Выборный единоличный исполнительный орган",
+          meetings: "—" },
+        { name: "КРК",
+          type: "Выборный контрольно-ревизионный орган",
+          meetings: "Не реже 1 раза в год" }
+    ];
+
+    /* ==================== ДАННЫЕ: ЛЮДИ (из презентации) ==================== */
+    const PHOTO_DATA = {}; // фото грузятся из папки photos/
+const PEOPLE = [
+        { fio: "Владимир Владимирович Путин",
+          role: "Президент РФ; Председатель Государственного совета и Совета безопасности РФ; Верховный главнокомандующий Вооружёнными силами РФ",
+          photo: "photos/putin.jpg", gender: "m" },
+        { fio: "Михаил Владимирович Мишустин",
+          role: "Председатель Правительства Российской Федерации",
+          photo: "photos/mishustin.jpg", gender: "m" },
+        { fio: "Анна Юрьевна Попова",
+          role: "Главный государственный санитарный врач РФ; Руководитель Роспотребнадзора",
+          photo: "photos/popova.jpg", gender: "f" },
+        { fio: "Валерий Николаевич Фальков",
+          role: "Министр науки и высшего образования РФ",
+          photo: "photos/falkov.jpg", gender: "m" },
+        { fio: "Григорий Александрович Гуров",
+          role: "Руководитель Росмолодёжи",
+          photo: "photos/gurov.jpg", gender: "m" },
+        { fio: "Владимир Михайлович Яковлев",
+          role: "Первый председатель Общероссийского Профсоюза образования (1990–2003); в его честь названа премия Профсоюза",
+          photo: "photos/yakovlev.jpg", gender: "m" },
+        { fio: "Галина Ивановна Меркулова",
+          role: "Президент Общероссийского Профсоюза образования",
+          photo: "photos/merkulova.jpg", gender: "f" },
+        { fio: "Лариса Александровна Солодилова",
+          role: "Председатель Общероссийского Профсоюза образования",
+          photo: "photos/solodilova.jpg", gender: "f" },
+        { fio: "Михаил Васильевич Авдеенко",
+          role: "Заместитель председателя Профсоюза",
+          photo: "photos/avdeenko.jpg", gender: "m" },
+        { fio: "Татьяна Викторовна Куприянова",
+          role: "Заместитель председателя Профсоюза",
+          photo: "photos/kupriyanova.jpg", gender: "f" },
+        { fio: "Елена Станиславовна Елшина",
+          role: "Заместитель председателя Профсоюза",
+          photo: "photos/elshina.jpg", gender: "f" },
+        { fio: "Эдуард Сергеевич Темнов",
+          role: "Заместитель председателя Профсоюза",
+          photo: "photos/temnov.jpg", gender: "m" },
+        { fio: "Виктор Владимирович Шабельник",
+          role: "Заместитель председателя Профсоюза",
+          photo: "photos/shabelnik.jpg", gender: "m" },
+        { fio: "Валентина Тимофеевна Худякова",
+          role: "Председатель КРК Профсоюза",
+          photo: "photos/khudyakova.jpg", gender: "f" },
+        { fio: "Татьяна Евгеньевна Трошкина",
+          role: "Председатель Свердловской областной организации Общероссийского Профсоюза образования",
+          photo: "photos/troshkina.jpg", gender: "f" },
+        { fio: "Зафар Зафарович Сафаров",
+          role: "Председатель СКС Профсоюза",
+          photo: "photos/safarov.jpg", gender: "m" },
+        { fio: "Влада Константиновна Недотко",
+          role: "Председатель СКС Профсоюза в Уральском федеральном округе",
+          photo: "photos/nedotko1.jpg", gender: "f" },
+        { fio: "Павел Андреевич Коновалов",
+          role: "Председатель СКС Профсоюза в Свердловской области",
+          photo: "photos/konovalov.jpg", gender: "m" }
+    ];
+
+    /* ==================== СЧЁТЧИКИ В МЕНЮ ==================== */
+    document.querySelector('.numbers-count').textContent = documents.length;
+    document.querySelector('.dates-count').textContent = holidaysData.length;
+    const organQCount = o => o.reduce((s, x) => s + (x.type !== "—" ? 1 : 0) + (x.meetings !== "—" ? 1 : 0), 0);
+    const mixedTotal = documents.length + holidaysData.length + organQCount(unionOrgans)
+        + organQCount(ppoOrgans) + PEOPLE.length + generatePeopleMatchQuestions().length;
+    const mixedWord = (mixedTotal % 10 === 1 && mixedTotal % 100 !== 11) ? "вопрос"
+        : ([2, 3, 4].includes(mixedTotal % 10) && ![12, 13, 14].includes(mixedTotal % 100)) ? "вопроса"
+        : "вопросов";
+    document.querySelector('.mixed-count').parentElement.textContent =
+        `${mixedTotal} ${mixedWord} из всех разделов`;
+    document.querySelector('.people-count').textContent = PEOPLE.length;
+
+    /* ==================== УТИЛИТЫ ==================== */
+    function shuffle(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function pickWrong(list, exclude, getter, count = 3) {
+        return shuffle(list.filter(item => getter(item) !== getter(exclude)))
+            .slice(0, count)
+            .map(getter);
+    }
+
+    function makeKeyboardActivate(el, handler) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(); }
+        });
+    }
+
+    /* ==================== ОБЩИЙ ТЕСТ (документы/даты/смешанный) ==================== */
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let finalQuestions = [];
+    let selectedCategory = 'mixed';
+    let pendingTimeout = null;
+
+    window.currentTotal = documents.length + holidaysData.length;
+    window.currentCategory = 'mixed';
+
+    function hideAllSections() {
+        ["start-section", "quiz-section", "result-section", "leaderboard-section",
+         "union-section", "ppo-section", "people-section"].forEach(id => {
+            document.getElementById(id).style.display = "none";
+        });
+    }
+
+    function startQuiz(category) {
+        selectedCategory = category;
+        window.currentCategory = category;
+        hideAllSections();
+        document.getElementById("quiz-section").style.display = "block";
+        initQuiz();
+    }
+
+    function hasQuizProgress() {
+        return document.getElementById("quiz-section").style.display !== "none"
+            && currentQuestionIndex > 0
+            && currentQuestionIndex < finalQuestions.length;
+    }
+    function hasUnionProgress() {
+        if (document.getElementById("union-section").style.display === "none") return false;
+        const filled = document.querySelectorAll("#pyramid-container .card-slot.correct");
+        const total  = document.querySelectorAll("#pyramid-container .card-slot:not(.fixed)");
+        return filled.length > 0 && filled.length < total.length;
+    }
+    function hasPpoProgress() {
+        if (document.getElementById("ppo-section").style.display === "none") return false;
+        const filled = document.querySelectorAll("#ppo-pyramid-container .card-slot.correct");
+        const total  = document.querySelectorAll("#ppo-pyramid-container .card-slot:not(.fixed)");
+        return filled.length > 0 && filled.length < total.length;
+    }
+
+    function backToMenu() {
+        if (hasQuizProgress() || hasUnionProgress() || hasPpoProgress() || hasPeopleProgress()) {
+            if (!confirm("Прогресс будет потерян. Выйти в меню?")) return;
+        }
+
+        if (pendingTimeout) { clearTimeout(pendingTimeout); pendingTimeout = null; }
+        if (peoplePendingTimeout) { clearTimeout(peoplePendingTimeout); peoplePendingTimeout = null; }
+
+        currentQuestionIndex = 0;
+        score = 0;
+        finalQuestions = [];
+        unionSelectedItem = null;
+        ppoSelectedItem = null;
+
+        document.getElementById("score").innerText = "Счет: 0";
+        document.getElementById("options-container").textContent = "";
+        document.getElementById("question-counter").innerText = "Вопрос 1 из X";
+        document.getElementById("question-text").textContent = "";
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("feedback").className = "feedback";
+        document.getElementById("progress-fill").style.width = "0";
+        document.getElementById("player-name").value = "";
+
+        const saveBtn = document.getElementById("save-score-btn");
+        saveBtn.disabled = false;
+        saveBtn.innerText = "Сохранить в таблицу лидеров";
+
+        hideAllSections();
+        document.getElementById("start-section").style.display = "block";
+    }
+
+    function showLeaderboardFromMenu() {
+        hideAllSections();
+        document.getElementById("leaderboard-section").style.display = "block";
+        if (window.loadLeaderboard) window.loadLeaderboard(window.__currentFilter || "all");
+    }
+
+    function initQuiz() {
+        let docQuestions = [];
+        let holidayQuestions = [];
+
+        if (selectedCategory === 'mixed' || selectedCategory === 'numbers') {
+            documents.forEach(doc => {
+                const wrong = pickWrong(documents, doc, d => d.title);
+                docQuestions.push({
+                    text: `Какой документ имеет номер <b>${doc.id}</b>?`,
+                    correctAnswer: doc.title,
+                    options: [doc.title, ...wrong]
+                });
+            });
+        }
+
+        if (selectedCategory === 'mixed' || selectedCategory === 'dates') {
+            holidaysData.forEach(h => {
+                const askForDate = Math.random() > 0.5;
+                if (askForDate) {
+                    holidayQuestions.push({
+                        text: `Когда отмечается <b>${h.name}</b>?`,
+                        correctAnswer: h.date,
+                        options: [h.date, ...pickWrong(holidaysData, h, x => x.date)]
+                    });
+                } else {
+                    holidayQuestions.push({
+                        text: `Какой праздник отмечается <b>${h.date}</b>?`,
+                        correctAnswer: h.name,
+                        options: [h.name, ...pickWrong(holidaysData, h, x => x.name)]
+                    });
+                }
+            });
+        }
+
+        let organQuestions = [];
+        let peopleQuestions = [];
+
+        if (selectedCategory === 'mixed') {
+            organQuestions = generateOrganQuestions(unionOrgans, "Профсоюз: ")
+                .concat(generateOrganQuestions(ppoOrgans, "ППО: "));
+
+            PEOPLE.forEach(p => {
+                const sameGender = PEOPLE.filter(x => x.gender === p.gender && x.fio !== p.fio);
+                const label = x => `${x.fio} — ${x.role}`;
+                peopleQuestions.push({
+                    text: "Кто на фото?",
+                    photo: p.photo,
+                    correctAnswer: label(p),
+                    options: [label(p), ...shuffle(sameGender).slice(0, 3).map(label)]
+                });
+            });
+
+            peopleQuestions = peopleQuestions.concat(generatePeopleMatchQuestions());
+        }
+
+        let combined;
+        if (selectedCategory === 'numbers')      combined = docQuestions;
+        else if (selectedCategory === 'dates')  combined = holidayQuestions;
+        else                                    combined = [...docQuestions, ...holidayQuestions,
+                                                            ...organQuestions, ...peopleQuestions];
+
+        finalQuestions = shuffle(combined);
+        window.currentTotal = finalQuestions.length;
+        document.getElementById("total-questions").innerText = finalQuestions.length;
+
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("score").innerText = "Счет: 0";
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const feedback = document.getElementById("feedback");
+        feedback.textContent = "";
+        feedback.className = "feedback";
+
+        if (currentQuestionIndex >= finalQuestions.length) {
+            document.getElementById("quiz-section").style.display = "none";
+            document.getElementById("result-section").style.display = "block";
+            const percent = finalQuestions.length
+                ? Math.round((score / finalQuestions.length) * 100) : 0;
+            document.getElementById("final-score").innerText = score;
+            document.getElementById("final-percent").innerText = percent + "%";
+
+            let msg = "";
+            if (percent >= 90) msg = "🏆 Превосходно! Вы отлично знаете материал.";
+            else if (percent >= 70) msg = "🎉 Отличный результат!";
+            else if (percent >= 50) msg = "👍 Хорошо, но есть куда расти.";
+            else msg = "📚 Стоит повторить материал и попробовать снова.";
+            document.getElementById("final-message").textContent = msg;
+            return;
+        }
+
+        const q = finalQuestions[currentQuestionIndex];
+        document.getElementById("question-counter").innerText =
+            `Вопрос ${currentQuestionIndex + 1} из ${finalQuestions.length}`;
+        document.getElementById("progress-fill").style.width =
+            (currentQuestionIndex / finalQuestions.length * 100) + "%";
+
+        const questionTextEl = document.getElementById("question-text");
+        questionTextEl.textContent = "";
+
+        const oldPhoto = document.getElementById("question-photo");
+        if (oldPhoto) oldPhoto.remove();
+        if (q.photo) {
+            const img = document.createElement("img");
+            img.id = "question-photo";
+            img.className = "question-photo";
+            img.alt = "Фото";
+            img.src = q.photo;
+            img.onerror = function () { this.remove(); };
+            questionTextEl.appendChild(img);
+        }
+
+        const parts = q.text.split(/(<b>.*?<\/b>)/g);
+        parts.forEach(part => {
+            if (part.startsWith('<b>') && part.endsWith('</b>')) {
+                const b = document.createElement('b');
+                b.textContent = part.slice(3, -4);
+                questionTextEl.appendChild(b);
+            } else if (part) {
+                questionTextEl.appendChild(document.createTextNode(part));
+            }
+        });
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.textContent = "";
+
+        shuffle(q.options).forEach(option => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.innerText = option;
+            btn.onclick = () => checkAnswer(btn, option, q.correctAnswer);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedBtn, selectedOption, correctAnswer) {
+        const allButtons = document.querySelectorAll("#options-container button");
+        allButtons.forEach(btn => btn.disabled = true);
+        const feedback = document.getElementById("feedback");
+
+        if (selectedOption === correctAnswer) {
+            selectedBtn.classList.add("correct");
+            score++;
+            document.getElementById("score").innerText = `Счет: ${score}`;
+            feedback.textContent = "✅ Правильно!";
+            feedback.className = "feedback ok";
+            pendingTimeout = setTimeout(nextQuestion, 600);
+        } else {
+            selectedBtn.classList.add("incorrect");
+            allButtons.forEach(btn => {
+                if (btn.innerText === correctAnswer) btn.classList.add("correct");
+            });
+            feedback.textContent = `❌ Неверно. Правильный ответ: ${correctAnswer}`;
+            feedback.className = "feedback err";
+            pendingTimeout = setTimeout(nextQuestion, 1400);
+        }
+    }
+
+    function nextQuestion() {
+        pendingTimeout = null;
+        currentQuestionIndex++;
+        showQuestion();
+    }
+
+    /* ==================== ТЕСТ ПО ОРГАНАМ ==================== */
+    const TYPE_POOL = [
+        "Высший орган",
+        "Выборный коллегиальный руководящий орган",
+        "Выборный коллегиальный исполнительный орган",
+        "Выборный единоличный исполнительный орган",
+        "Выборный контрольно-ревизионный орган",
+        "Выборное должностное лицо"
+    ];
+    const MEETINGS_POOL = [
+        "Не реже 1 раза в 5 лет",
+        "Не реже 1 раза в 2 года",
+        "Не реже 1 раза в год",
+        "Не реже 1 раза в год (собрание) / в 5 лет (конференция)",
+        "Не реже 2 раз в год",
+        "Не реже 1 раза в 3 месяца",
+        "Не реже 1 раза в 2 месяца",
+        "Не реже 1 раза в месяц",
+        "Не реже 1 раза в неделю"
+    ];
+
+    function makeQuestion(label, text, correct, pool) {
+        const wrong = shuffle(pool.filter(v => v !== correct)).slice(0, 3);
+        return { text: `${text} <b>${label}</b>?`, correctAnswer: correct,
+                 options: shuffle([correct, ...wrong]) };
+    }
+
+    function generateOrganQuestions(organs, prefix) {
+        const out = [];
+        organs.forEach(o => {
+            const label = `${prefix}${o.name}`;
+            if (o.type && o.type !== "—")
+                out.push(makeQuestion(label, "Какой тип органа у", o.type, TYPE_POOL));
+            if (o.meetings && o.meetings !== "—")
+                out.push(makeQuestion(label, "Как часто собирается", o.meetings, MEETINGS_POOL));
+        });
+        return out;
+    }
+
+    function generatePeopleMatchQuestions() {
+        const out = [];
+        const roleCounts = {};
+        PEOPLE.forEach(p => { roleCounts[p.role] = (roleCounts[p.role] || 0) + 1; });
+        const rolePool = [...new Set(PEOPLE.map(p => p.role))];
+        const fioPool = PEOPLE.map(p => p.fio);
+        PEOPLE.forEach(p => {
+            out.push({
+                text: `Какую должность занимает <b>${p.fio}</b>?`,
+                correctAnswer: p.role,
+                options: [p.role, ...shuffle(rolePool.filter(r => r !== p.role)).slice(0, 3)]
+            });
+            if (roleCounts[p.role] === 1) {
+                out.push({
+                    text: `Кто занимает должность: <b>${p.role}</b>?`,
+                    correctAnswer: p.fio,
+                    options: [p.fio, ...shuffle(fioPool.filter(f => f !== p.fio)).slice(0, 3)]
+                });
+            }
+        });
+        return out;
+    }
+
+    function startOrgansQuiz(scope) {
+        if (pendingTimeout) { clearTimeout(pendingTimeout); pendingTimeout = null; }
+        if (peoplePendingTimeout) { clearTimeout(peoplePendingTimeout); peoplePendingTimeout = null; }
+        const isUnion = scope === "union";
+        selectedCategory = isUnion ? "organs_union" : "organs_ppo";
+        window.currentCategory = selectedCategory;
+
+        hideAllSections();
+        document.getElementById("quiz-section").style.display = "block";
+
+        const organs = isUnion ? unionOrgans : ppoOrgans;
+        const prefix = isUnion ? "Профсоюз: " : "ППО: ";
+
+        finalQuestions = shuffle(generateOrganQuestions(organs, prefix));
+        window.currentTotal = finalQuestions.length;
+        document.getElementById("total-questions").innerText = finalQuestions.length;
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("score").innerText = "Счет: 0";
+        showQuestion();
+    }
+
+    /* ==================== ИГРА «ПИРАМИДА» ==================== */
+    let unionSelectedItem = null;
+    let ppoSelectedItem   = null;
+
+    function buildPyramidItems(organs) {
+        const items = [];
+        organs.forEach(o => {
+            items.push({ value: o.name, kind: "name" });
+            items.push({ value: o.type, kind: "type" });
+            if (o.meetings && o.meetings !== "—") {
+                items.push({ value: o.meetings, kind: "meetings" });
+            }
+        });
+        return items;
+    }
+
+    function makeOrganCard(organ, index, opts) {
+        const card = document.createElement("div");
+        card.className = "organ-card";
+        card.dataset.level = index;
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.textContent = `Уровень ${index + 1}`;
+        card.appendChild(header);
+
+        [
+            { label: "Название:", kind: "name",     value: organ.name },
+            { label: "Тип:",      kind: "type",     value: organ.type },
+            { label: "Заседания:",kind: "meetings", value: organ.meetings }
+        ].forEach(row => {
+            const rowEl = document.createElement("div");
+            rowEl.className = "card-row";
+
+            const labelEl = document.createElement("span");
+            labelEl.className = "row-label";
+            labelEl.textContent = row.label;
+
+            const slot = document.createElement("div");
+            slot.className = "card-slot";
+            slot.dataset.expected = row.value;
+            slot.dataset.kind = row.kind;
+
+            if (row.value === "—") {
+                slot.textContent = "—";
+                slot.classList.add("fixed");
+            } else {
+                slot.textContent = "?";
+            }
+
+            const activate = () => handleSlotActivate(slot, opts);
+            slot.addEventListener("click", activate);
+            makeKeyboardActivate(slot, activate);
+
+            rowEl.appendChild(labelEl);
+            rowEl.appendChild(slot);
+            card.appendChild(rowEl);
+        });
+
+        return card;
+    }
+
+    function makePoolItem(item, opts) {
+        const el = document.createElement("div");
+        el.className = `draggable kind-${item.kind}`;
+        el.textContent = item.value;
+        el.dataset.value = item.value;
+        el.dataset.kind = item.kind;
+
+        const select = () => {
+            if (opts.selectedRef.value === el) {
+                el.classList.remove("selected");
+                opts.selectedRef.value = null;
+                return;
+            }
+            if (opts.selectedRef.value) opts.selectedRef.value.classList.remove("selected");
+            opts.selectedRef.value = el;
+            el.classList.add("selected");
+        };
+
+        el.addEventListener("click", select);
+        makeKeyboardActivate(el, select);
+        return el;
+    }
+
+    function handleSlotActivate(slot, opts) {
+        if (slot.classList.contains("correct") || slot.classList.contains("fixed")) return;
+
+        if (!opts.selectedRef.value) {
+            slot.textContent = "Выберите!";
+            slot.classList.add("error-flash");
+            setTimeout(() => {
+                if (!slot.classList.contains("correct") && !slot.classList.contains("fixed")) {
+                    slot.textContent = "?";
+                    slot.classList.remove("error-flash");
+                }
+            }, 900);
+            return;
+        }
+
+        const item = opts.selectedRef.value;
+        const matches = item.dataset.value === slot.dataset.expected
+                     && item.dataset.kind  === slot.dataset.kind;
+
+        if (matches) {
+            slot.textContent = item.dataset.value;
+            slot.classList.add("correct");
+            item.remove();
+            opts.selectedRef.value = null;
+
+            const card = slot.closest(".organ-card");
+            if (card) {
+                const allSlots = card.querySelectorAll(".card-slot");
+                const allDone = Array.from(allSlots).every(s =>
+                    s.classList.contains("correct") || s.classList.contains("fixed"));
+                if (allDone) card.classList.add("complete");
+            }
+
+            opts.checkWinFn();
+        } else {
+            slot.textContent = "Неверно!";
+            slot.classList.add("error-flash");
+            setTimeout(() => {
+                if (!slot.classList.contains("correct") && !slot.classList.contains("fixed")) {
+                    slot.textContent = "?";
+                    slot.classList.remove("error-flash");
+                }
+            }, 1000);
+        }
+    }
+
+    function initPyramidGame(opts) {
+        const pyramidContainer = document.getElementById(opts.pyramidId);
+        const poolContainer    = document.getElementById(opts.poolId);
+        const resultEl         = document.getElementById(opts.resultId);
+
+        pyramidContainer.textContent = "";
+        poolContainer.textContent = "";
+        resultEl.style.display = "none";
+        const linkEl = document.getElementById(opts.linkId);
+        if (linkEl) linkEl.style.display = "";
+        opts.selectedRef.value = null;
+
+        opts.organs.forEach((organ, index) => {
+            pyramidContainer.appendChild(makeOrganCard(organ, index, opts));
+        });
+
+        shuffle(buildPyramidItems(opts.organs)).forEach(item => {
+            poolContainer.appendChild(makePoolItem(item, opts));
+        });
+    }
+
+    function checkPyramidWin(pyramidId, resultId, linkId) {
+        const slots = document.querySelectorAll(`#${pyramidId} .card-slot`);
+        if (slots.length === 0) return;
+        const allDone = Array.from(slots).every(s =>
+            s.classList.contains("correct") || s.classList.contains("fixed"));
+        if (allDone) {
+            const link = document.getElementById(linkId);
+            if (link) link.style.display = "none";
+            document.getElementById(resultId).style.display = "block";
+        }
+    }
+
+    function startUnionGame() {
+        hideAllSections();
+        document.getElementById("union-section").style.display = "block";
+        initPyramidGame({
+            organs: unionOrgans,
+            pyramidId: "pyramid-container",
+            poolId: "pool-container",
+            resultId: "union-result",
+            selectedRef: { get value() { return unionSelectedItem; },
+                          set value(v) { unionSelectedItem = v; } },
+            linkId: "union-organ-start-btn",
+            checkWinFn: () => checkPyramidWin("pyramid-container", "union-result", "union-organ-start-btn")
+        });
+    }
+
+    function startPpoGame() {
+        hideAllSections();
+        document.getElementById("ppo-section").style.display = "block";
+        initPyramidGame({
+            organs: ppoOrgans,
+            pyramidId: "ppo-pyramid-container",
+            poolId: "ppo-pool-container",
+            resultId: "ppo-result",
+            selectedRef: { get value() { return ppoSelectedItem; },
+                          set value(v) { ppoSelectedItem = v; } },
+            linkId: "ppo-organ-start-btn",
+            checkWinFn: () => checkPyramidWin("ppo-pyramid-container", "ppo-result", "ppo-organ-start-btn")
+        });
+    }
+
+    /* ==================== РАЗДЕЛ «ЛЮДИ» ==================== */
+    let peopleAnswered = 0;
+    let peopleCorrect = 0;
+    let peopleQueue = [];
+    let peopleIdx = 0;
+    let peoplePendingTimeout = null;
+
+    let peopleMode = "photo";
+
+    function showPeopleMenu() {
+        hideAllSections();
+        document.getElementById("people-section").style.display = "block";
+        document.getElementById("people-mode-select").style.display = "block";
+        document.getElementById("person-stage").style.display = "none";
+        document.getElementById("people-result").style.display = "none";
+        document.getElementById("people-progress-fill").style.width = "0";
+        document.getElementById("people-counter").innerText = "Человек 1 из X";
+        document.getElementById("people-score").innerText = "Верно: 0";
+        if (peoplePendingTimeout) { clearTimeout(peoplePendingTimeout); peoplePendingTimeout = null; }
+    }
+
+    function startPeopleGame(mode) {
+        peopleMode = (mode === "match") ? "match" : "photo";
+        hideAllSections();
+        document.getElementById("people-section").style.display = "block";
+        document.getElementById("people-mode-select").style.display = "none";
+        document.getElementById("people-result").style.display = "none";
+        document.getElementById("person-stage").style.display = "flex";
+        peopleQueue = shuffle(PEOPLE);
+        peopleIdx = 0;
+        peopleAnswered = 0;
+        peopleCorrect = 0;
+        document.getElementById("people-score").innerText = "Верно: 0";
+        if (peoplePendingTimeout) { clearTimeout(peoplePendingTimeout); peoplePendingTimeout = null; }
+        showPerson();
+    }
+
+    function showPerson() {
+        const person = peopleQueue[peopleIdx];
+        const unit = peopleMode === "match" ? "Задание" : "Человек";
+        document.getElementById("people-counter").innerText =
+            `${unit} ${peopleIdx + 1} из ${peopleQueue.length}`;
+        document.getElementById("people-progress-fill").style.width =
+            (peopleIdx / peopleQueue.length * 100) + "%";
+
+        const feedback = document.getElementById("person-feedback");
+        feedback.textContent = "";
+        feedback.className = "feedback";
+
+        const img = document.getElementById("person-photo");
+        const fallback = document.getElementById("person-photo-fallback");
+        const questionText = document.getElementById("person-question-text");
+        const optionsContainer = document.getElementById("person-options");
+        optionsContainer.textContent = "";
+
+        let correctAnswer = "";
+        let options = [];
+
+        if (peopleMode === "match") {
+            img.style.display = "none";
+            fallback.style.display = "none";
+            questionText.style.display = "block";
+
+            const rolePool = [...new Set(PEOPLE.map(p => p.role))].filter(r => r !== person.role);
+            const fioPool = PEOPLE.map(p => p.fio).filter(f => f !== person.fio);
+            const roleShared = PEOPLE.some(p => p !== person && p.role === person.role);
+
+            if (!roleShared && Math.random() < 0.5) {
+                questionText.textContent = `Кто занимает должность: ${person.role}?`;
+                correctAnswer = person.fio;
+                options = shuffle([correctAnswer, ...shuffle(fioPool).slice(0, 3)]);
+            } else {
+                questionText.textContent = `Какую должность занимает ${person.fio}?`;
+                correctAnswer = person.role;
+                options = shuffle([correctAnswer, ...shuffle(rolePool).slice(0, 3)]);
+            }
+        } else {
+            questionText.style.display = "none";
+            fallback.style.display = "none";
+            img.style.display = "block";
+            img.onerror = function () {
+                img.style.display = "none";
+                fallback.style.display = "flex";
+            };
+            img.src = person.photo;
+
+            const sameGender = PEOPLE.filter(p => p.gender === person.gender && p.fio !== person.fio);
+            correctAnswer = `${person.fio} — ${person.role}`;
+            options = shuffle([correctAnswer, ...shuffle(sameGender).slice(0, 3)
+                .map(p => `${p.fio} — ${p.role}`)]);
+        }
+
+        options.forEach(option => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.innerText = option;
+            btn.onclick = () => checkPersonAnswer(btn, option, correctAnswer);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkPersonAnswer(selectedBtn, chosen, correct) {
+        const allButtons = document.querySelectorAll("#person-options button");
+        allButtons.forEach(btn => btn.disabled = true);
+        const feedback = document.getElementById("person-feedback");
+
+        peopleAnswered++;
+        if (chosen === correct) {
+            peopleCorrect++;
+            selectedBtn.classList.add("correct");
+            feedback.textContent = "✅ Правильно!";
+            feedback.className = "feedback ok";
+        } else {
+            selectedBtn.classList.add("incorrect");
+            allButtons.forEach(btn => {
+                if (btn.innerText === correct) btn.classList.add("correct");
+            });
+            feedback.textContent = `❌ Неверно. Правильный ответ: ${correct}`;
+            feedback.className = "feedback err";
+        }
+        document.getElementById("people-score").innerText = `Верно: ${peopleCorrect}`;
+
+        peoplePendingTimeout = setTimeout(() => {
+            peoplePendingTimeout = null;
+            peopleIdx++;
+            if (peopleIdx >= peopleQueue.length) {
+                finishPeopleQuiz();
+            } else {
+                showPerson();
+            }
+        }, 1000);
+    }
+
+    function finishPeopleQuiz() {
+        document.getElementById("person-stage").style.display = "none";
+        document.getElementById("people-progress-fill").style.width = "100%";
+        document.getElementById("people-final-correct").innerText = peopleCorrect;
+        document.getElementById("people-final-total").innerText = peopleQueue.length;
+        document.getElementById("people-result").style.display = "block";
+    }
+
+    function hasPeopleProgress() {
+        return document.getElementById("people-section").style.display !== "none"
+            && peopleAnswered > 0
+            && peopleAnswered < peopleQueue.length;
+    }
+
+    /* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const cat = e.currentTarget.dataset.category;
+                if (cat === 'union') startUnionGame();
+                else if (cat === 'ppo') startPpoGame();
+                else if (cat === 'people') showPeopleMenu();
+                else startQuiz(cat);
+            });
+        });
+
+        document.getElementById('open-leaderboard-btn').addEventListener('click', showLeaderboardFromMenu);
+
+        document.querySelectorAll('[data-back]').forEach(btn => {
+            btn.addEventListener('click', backToMenu);
+        });
+
+        document.querySelectorAll('.refresh-btn').forEach(btn => {
+            btn.addEventListener('click', () => window.location.reload());
+        });
+
+        document.getElementById('union-organ-start-btn')
+            .addEventListener('click', () => startOrgansQuiz('union'));
+        document.getElementById('union-organ-quiz-btn')
+            .addEventListener('click', () => startOrgansQuiz('union'));
+        document.getElementById('ppo-organ-start-btn')
+            .addEventListener('click', () => startOrgansQuiz('ppo'));
+
+        document.getElementById('people-retry-btn')
+            .addEventListener('click', () => startPeopleGame(peopleMode));
+        document.getElementById('people-mode-photo-btn')
+            .addEventListener('click', () => startPeopleGame('photo'));
+        document.getElementById('people-mode-match-btn')
+            .addEventListener('click', () => startPeopleGame('match'));
+        document.getElementById('ppo-organ-quiz-btn')
+            .addEventListener('click', () => startOrgansQuiz('ppo'));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (unionSelectedItem) { unionSelectedItem.classList.remove('selected'); unionSelectedItem = null; }
+            if (ppoSelectedItem)   { ppoSelectedItem.classList.remove('selected');   ppoSelectedItem = null; }
+        });
+    });
+</script>
+
+</body>
+</html>
