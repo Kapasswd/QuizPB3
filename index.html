@@ -532,7 +532,6 @@
             </div>
         </div>
         <div class="header">
-            <!-- ИСПРАВЛЕНИЕ: Добавлены элементы для счетчика -->
             <span id="people-counter">Человек 1 из X</span>
             <span id="people-score">Верно: 0</span>
         </div>
@@ -541,7 +540,8 @@
         </div>
         <div class="person-stage" id="person-stage">
             <div class="question-title" id="person-question-text" style="display: none; margin-bottom: 0;"></div>
-            <img class="person-photo-big" id="person-photo" alt="Фото" onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=photo-missing style=padding:40px;text-align:center;color:#c0392b;>📷 фото не найдено в папке photos/</div>');">
+            <!-- Улучшенный onerror -->
+            <img class="person-photo-big" id="person-photo" alt="Фото" onerror="this.style.display='none'; document.getElementById('person-photo-fallback').style.display='flex';">
             <div class="person-photo-fallback-big" id="person-photo-fallback" style="display:none;">📷</div>
             <div class="options" id="person-options"></div>
             <div class="feedback" id="person-feedback" aria-live="polite"></div>
@@ -800,63 +800,63 @@
           meetings: "Не реже 1 раза в год" }
     ];
 
-    /* ==================== ДАННЫЕ: ЛЮДИ (ИЗМЕНЕНЫ ПУТИ) ==================== */
-    const PHOTO_DATA = {};
-const PEOPLE = [
+    /* ==================== ДАННЫЕ: ЛЮДИ (ПРЯМЫЕ ССЫЛКИ RAW) ==================== */
+    const RAW_BASE = "https://raw.githubusercontent.com/Kapasswd/QuizPB3/main/photos/";
+    const PEOPLE = [
         { fio: "Владимир Владимирович Путин",
           role: "Президент РФ; Председатель Государственного совета и Совета безопасности РФ; Верховный главнокомандующий Вооружёнными силами РФ",
-          photo: "/QuizPB3/photos/putin.jpg", gender: "m" },
+          photo: RAW_BASE + "putin.jpg", gender: "m" },
         { fio: "Михаил Владимирович Мишустин",
           role: "Председатель Правительства Российской Федерации",
-          photo: "/QuizPB3/photos/mishustin.jpg", gender: "m" },
+          photo: RAW_BASE + "mishustin.jpg", gender: "m" },
         { fio: "Анна Юрьевна Попова",
           role: "Главный государственный санитарный врач РФ; Руководитель Роспотребнадзора",
-          photo: "/QuizPB3/photos/popova.jpg", gender: "f" },
+          photo: RAW_BASE + "popova.jpg", gender: "f" },
         { fio: "Валерий Николаевич Фальков",
           role: "Министр науки и высшего образования РФ",
-          photo: "/QuizPB3/photos/falkov.jpg", gender: "m" },
+          photo: RAW_BASE + "falkov.jpg", gender: "m" },
         { fio: "Григорий Александрович Гуров",
           role: "Руководитель Росмолодёжи",
-          photo: "/QuizPB3/photos/gurov.jpg", gender: "m" },
+          photo: RAW_BASE + "gurov.jpg", gender: "m" },
         { fio: "Владимир Михайлович Яковлев",
           role: "Первый председатель Общероссийского Профсоюза образования (1990–2003); в его честь названа премия Профсоюза",
-          photo: "/QuizPB3/photos/yakovlev.jpg", gender: "m" },
+          photo: RAW_BASE + "yakovlev.jpg", gender: "m" },
         { fio: "Галина Ивановна Меркулова",
           role: "Президент Общероссийского Профсоюза образования",
-          photo: "/QuizPB3/photos/merkulova.jpg", gender: "f" },
+          photo: RAW_BASE + "merkulova.jpg", gender: "f" },
         { fio: "Лариса Александровна Солодилова",
           role: "Председатель Общероссийского Профсоюза образования",
-          photo: "/QuizPB3/photos/solodilova.jpg", gender: "f" },
+          photo: RAW_BASE + "solodilova.jpg", gender: "f" },
         { fio: "Михаил Васильевич Авдеенко",
           role: "Заместитель председателя Профсоюза",
-          photo: "/QuizPB3/photos/avdeenko.jpg", gender: "m" },
+          photo: RAW_BASE + "avdeenko.jpg", gender: "m" },
         { fio: "Татьяна Викторовна Куприянова",
           role: "Заместитель председателя Профсоюза",
-          photo: "/QuizPB3/photos/kupriyanova.jpg", gender: "f" },
+          photo: RAW_BASE + "kupriyanova.jpg", gender: "f" },
         { fio: "Елена Станиславовна Елшина",
           role: "Заместитель председателя Профсоюза",
-          photo: "/QuizPB3/photos/elshina.jpg", gender: "f" },
+          photo: RAW_BASE + "elshina.jpg", gender: "f" },
         { fio: "Эдуард Сергеевич Темнов",
           role: "Заместитель председателя Профсоюза",
-          photo: "/QuizPB3/photos/temnov.jpg", gender: "m" },
+          photo: RAW_BASE + "temnov.jpg", gender: "m" },
         { fio: "Виктор Владимирович Шабельник",
           role: "Заместитель председателя Профсоюза",
-          photo: "/QuizPB3/photos/shabelnik.jpg", gender: "m" },
+          photo: RAW_BASE + "shabelnik.jpg", gender: "m" },
         { fio: "Валентина Тимофеевна Худякова",
           role: "Председатель КРК Профсоюза",
-          photo: "/QuizPB3/photos/khudyakova.jpg", gender: "f" },
+          photo: RAW_BASE + "khudyakova.jpg", gender: "f" },
         { fio: "Татьяна Евгеньевна Трошкина",
           role: "Председатель Свердловской областной организации Общероссийского Профсоюза образования",
-          photo: "/QuizPB3/photos/troshkina.jpg", gender: "f" },
+          photo: RAW_BASE + "troshkina.jpg", gender: "f" },
         { fio: "Зафар Зафарович Сафаров",
           role: "Председатель СКС Профсоюза",
-          photo: "/QuizPB3/photos/safarov.jpg", gender: "m" },
+          photo: RAW_BASE + "safarov.jpg", gender: "m" },
         { fio: "Влада Константиновна Недотко",
           role: "Председатель СКС Профсоюза в Уральском федеральном округе",
-          photo: "/QuizPB3/photos/nedotko1.jpg", gender: "f" },
+          photo: RAW_BASE + "nedotko1.jpg", gender: "f" },
         { fio: "Павел Андреевич Коновалов",
           role: "Председатель СКС Профсоюза в Свердловской области",
-          photo: "/QuizPB3/photos/konovalov.jpg", gender: "m" }
+          photo: RAW_BASE + "konovalov.jpg", gender: "m" }
     ];
 
     /* ==================== СЧЁТЧИКИ В МЕНЮ ==================== */
@@ -1087,7 +1087,7 @@ const PEOPLE = [
             img.className = "question-photo";
             img.alt = "Фото";
             img.src = q.photo;
-            img.onerror = function () { this.remove(); };
+            img.onerror = function () { this.style.display = "none"; };
             questionTextEl.appendChild(img);
         }
 
@@ -1501,10 +1501,6 @@ const PEOPLE = [
             questionText.style.display = "none";
             fallback.style.display = "none";
             img.style.display = "block";
-            img.onerror = function () {
-                img.style.display = "none";
-                fallback.style.display = "flex";
-            };
             img.src = person.photo;
 
             const sameGender = PEOPLE.filter(p => p.gender === person.gender && p.fio !== person.fio);
