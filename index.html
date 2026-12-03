@@ -385,7 +385,7 @@
         <div class="category-buttons">
             <button class="category-btn" data-category="numbers">
                 <span>📄 Только документы</span>
-                <span class="category-desc"><span class="numbers-count">37</span> вопросов о нормативных актах</span>
+                <span class="category-desc"><span class="numbers-count">31</span> вопросов о нормативных актах</span>
             </button>
             <button class="category-btn" data-category="dates">
                 <span>📅 Только даты</span>
@@ -393,7 +393,7 @@
             </button>
             <button class="category-btn" data-category="mixed">
                 <span>🏃 Марафон</span>
-                <span class="category-desc"><span class="mixed-count">123</span> вопросов из всех разделов</span>
+                <span class="category-desc"><span class="mixed-count">117</span> вопросов из всех разделов</span>
             </button>
             <button class="category-btn" data-category="union" style="border-color: #27ae60;">
                 <span>🏛️ Строение Профсоюза</span>
@@ -688,7 +688,7 @@
 <script>
     /* ==================== ДАННЫЕ: ДОКУМЕНТЫ И ПРАЗДНИКИ ==================== */
     const documents = [
-        { id: "273", title: "Федеральный закон «Об образовании в РФ» №273-ФЗ" },
+        { id: "273", title: "Федеральный закон «Об образовании в РФ»" },
         { id: "245", title: "Об утверждении Порядка организации образовательной деятельности по программам ВО" },
         { id: "822", title: "О порядке и случаях перехода лиц с платного обучения на бесплатное" },
         { id: "636", title: "Об утверждении Порядка проведения государственной итоговой аттестации (ГИА)" },
@@ -715,12 +715,6 @@
         { id: "42", title: "Об утверждении Правил отнесения жилого помещения к специализированному жилищному фонду" },
         { id: "301/340", title: "Об утверждении типового порядка предоставления обучающимся жилых помещений в общежитиях" },
         { id: "МН-7/1726-ДА", title: "О мерах поддержки обучающихся, принимающих (принимавших) участие в специальной военной операции" },
-        { id: "Устав ОПО", title: "Устав Общероссийского Профсоюза Образования" },
-        { id: "Пример. положение", title: "Примерное положение о структурных подразделениях" },
-        { id: "Устав ФНПР", title: "Устав ФНПР" },
-        { id: "Приоритетные направления", title: "О приоритетных направлениях деятельности Профессионального союза на 2025-2030 годы" },
-        { id: "Положение о взносах", title: "Об утверждении Положения о размере и порядке уплаты членами Профсоюза членских профсоюзных взносов" },
-        { id: "Положение СКС", title: "Положение СКС Профсоюза" },
         { id: "489", title: "О молодежной политике в Российской Федерации" },
         { id: "807", title: "Об утверждении Рекомендаций по поддержке студенческих семей" },
         { id: "258", title: "О внесении изменений в ФЗ «О молодежной политике в РФ» (Понятие «студенческая семья»)" },
@@ -754,7 +748,7 @@
         { date: "1 мая", name: "День международной солидарности трудящихся, Праздник Весны и Труда" },
         { date: "7 мая", name: "Вступление в должность Президента РФ" },
         { date: "9 мая", name: "День Победы" },
-        { date: "12 мая", name: "Международный день матери" },
+        { date: "Второе воскресенье мая", name: "Международный день матери" },
         { date: "15 мая", name: "Всемирный день семьи" },
         { date: "21 мая", name: "Создание СКС Профсоюза" },
         { date: "1 июня", name: "Международный день защиты детей" },
@@ -796,7 +790,7 @@
         { text: "Кем созывается конференция в первичной профсоюзной организации?", correctAnswer: "Профсоюзным комитетом (Профкомом)", options: ["Профсоюзным комитетом (Профкомом)", "Ректором вуза", "Студенческим советом", "Министерством образования"] },
         { text: "Как расшифровывается аббревиатура СКС?", correctAnswer: "Студенческий координационный совет", options: ["Студенческий координационный совет", "Союз капиталистических студентов", "Совет кураторов студентов", "Студенческий комитет самоуправления"] },
         { text: "Из кого состоит СКС Профсоюза?", correctAnswer: "Из представителей студенческих профсоюзных организаций", options: ["Из представителей студенческих профсоюзных организаций", "Из представителей ректората", "Из представителей Минобрнауки", "Из иностранных студентов"] },
-        { text: "Какой орган является высшим руководящим органом СКС Профсоюза?", correctAnswer: "Конференция (или Пленум)", options: ["Конференция (или Пленум)", "Исполком", "Президиум", "Аппарат СКС"] },
+        { text: "Какой орган является высшим органом СКС Профсоюза?", correctAnswer: "Собрание СКС Профсоюза", options: ["Собрание СКС Профсоюза", "Президиум СКС Профсоюза", "Председатель СКС Профсоюза", "Исполком Профсоюза"] },
         { text: "Что из перечисленного относится к проектам СКС Профсоюза?", correctAnswer: "Школа профсоюзного актива и грантовые конкурсы", options: ["Школа профсоюзного актива и грантовые конкурсы", "Организация ЕГЭ", "Выдача дипломов", "Распределение стипендий"] }
     ];
 
@@ -851,7 +845,8 @@
     // Пересчет для Марафона
     const organQCount = o => o.reduce((s, x) => s + (x.type !== "—" ? 1 : 0) + (x.meetings !== "—" ? 1 : 0), 0);
     const mixedTotal = documents.length + holidaysData.length + educationRules.length + unionRules.length + putinQuestions.length + organQCount(unionOrgans)
-        + organQCount(ppoOrgans) + PEOPLE.length + generatePeopleMatchQuestions().length;
+        + organQCount(ppoOrgans) + generateStructureQuestions(unionOrgans, "Профсоюза").length + generateStructureQuestions(ppoOrgans, "ППО").length
+        + PEOPLE.length + generatePeopleMatchQuestions().length;
     
     const mixedWord = (mixedTotal % 10 === 1 && mixedTotal % 100 !== 11) ? "вопрос"
         : ([2, 3, 4].includes(mixedTotal % 10) && ![12, 13, 14].includes(mixedTotal % 100)) ? "вопроса"
@@ -1008,7 +1003,9 @@
             putinQuestions.forEach(q => customRulesQuestions.push({ text: q.text, correctAnswer: q.correctAnswer, options: q.options }));
 
             organQuestions = generateOrganQuestions(unionOrgans, "Профсоюз: ")
-                .concat(generateOrganQuestions(ppoOrgans, "ППО: "));
+                .concat(generateOrganQuestions(ppoOrgans, "ППО: "))
+                .concat(generateStructureQuestions(unionOrgans, "Профсоюза"))
+                .concat(generateStructureQuestions(ppoOrgans, "ППО"));
 
             PEOPLE.forEach(p => {
                 const sameGender = PEOPLE.filter(x => x.gender === p.gender && x.fio !== p.fio);
@@ -1161,6 +1158,22 @@
         const wrong = shuffle(pool.filter(v => v !== correct)).slice(0, 3);
         return { text: `${text} <b>${label}</b>?`, correctAnswer: correct,
                  options: shuffle([correct, ...wrong]) };
+    }
+
+    function generateStructureQuestions(organs, structureName) {
+        const out = [];
+        const names = organs.map(o => o.name);
+        organs.forEach(o => {
+            if (o.type && o.type !== "\u2014" && o.type !== "—") {
+                const others = shuffle(names.filter(n => n !== o.name)).slice(0, 3);
+                out.push({
+                    text: `Какой орган соответствует описанию «<b>${o.type}</b>» в структуре ${structureName}?`,
+                    correctAnswer: o.name,
+                    options: shuffle([o.name, ...others])
+                });
+            }
+        });
+        return out;
     }
 
     function generateOrganQuestions(organs, prefix) {
